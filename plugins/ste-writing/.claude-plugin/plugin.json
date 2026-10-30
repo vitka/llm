@@ -1,0 +1,16 @@
+{
+  "name": "ste-writing",
+  "displayName": "STE Writing",
+  "version": "0.1.0",
+  "repository": "https://github.com/vitka/llm",
+  "description": "Write, rewrite, and review prose with Simplified Technical English rules.",
+  "author": {
+    "name": "Viktor Zvodin",
+    "email": "vitka@vitka.org"
+  },
+  "keywords": [
+    "writing",
+    "documentation",
+    "simplified-technical-english"
+  ]
+}

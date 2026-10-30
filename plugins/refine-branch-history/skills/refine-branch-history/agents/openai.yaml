@@ -1,0 +1,3 @@
+interface:
+  display_name: "Refine Branch History"
+  short_description: "Rewrite branch history into focused local commits"

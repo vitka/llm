@@ -1,0 +1,19 @@
+{
+  "name": "refine-branch-history",
+  "displayName": "Refine Branch History",
+  "version": "0.1.0",
+  "repository": "https://github.com/vitka/llm",
+  "description": "Rewrite the current Git branch into focused, reviewable local commits.",
+  "author": {
+    "name": "Viktor Zvodin",
+    "email": "vitka@vitka.org"
+  },
+  "license": "MIT",
+  "keywords": [
+    "git",
+    "rebase",
+    "commit-splitting",
+    "code-review",
+    "history-rewrite"
+  ]
+}

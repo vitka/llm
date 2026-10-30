@@ -1,0 +1,29 @@
+{
+  "name": "llm",
+  "owner": {
+    "name": "Viktor Zvodin",
+    "email": "vitka@vitka.org",
+    "url": "https://github.com/vitka"
+  },
+  "plugins": [
+    {
+      "name": "refine-branch-history",
+      "source": "./plugins/refine-branch-history",
+      "description": "Rewrite the current Git branch into focused, reviewable local commits.",
+      "skills": [
+        "./skills/refine-branch-history"
+      ]
+    },
+    {
+      "name": "ste-writing",
+      "source": "./plugins/ste-writing",
+      "description": "Write, rewrite, and review prose with Simplified Technical English rules.",
+      "skills": [
+        "./skills/ste-writing"
+      ]
+    }
+  ],
+  "metadata": {
+    "description": "Vitka's personal assortie of LLM work."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "llm",
+  "interface": {
+    "displayName": "Vitka's LLM work"
+  },
+  "plugins": [
+    {
+      "name": "refine-branch-history",
+      "source": {
+        "source": "local",
+        "path": "./plugins/refine-branch-history"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "ste-writing",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ste-writing"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

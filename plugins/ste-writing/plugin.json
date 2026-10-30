@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ste-writing",
+  "version": "0.1.0",
+  "repository": "https://github.com/vitka/llm",
+  "description": "Write, rewrite, and review prose with Simplified Technical English rules.",
+  "author": {
+    "name": "Viktor Zvodin",
+    "email": "vitka@vitka.org"
+  },
+  "keywords": [
+    "writing",
+    "documentation",
+    "simplified-technical-english"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "STE Writing",
+        "shortDescription": "Write clear technical prose",
+        "developerName": "Viktor Zvodin",
+        "category": "Productivity"
+      }
+    }
+  }
+}
