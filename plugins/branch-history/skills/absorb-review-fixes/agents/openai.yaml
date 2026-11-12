@@ -1,0 +1,3 @@
+interface:
+  display_name: "Absorb Review Fixes"
+  short_description: "Fold review fixes into the commits they correct"

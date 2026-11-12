@@ -1,9 +1,9 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "refine-branch-history",
+  "name": "branch-history",
   "version": "0.1.0",
   "repository": "https://github.com/vitka/llm",
-  "description": "Rewrite the current Git branch into focused, reviewable local commits.",
+  "description": "Rewrite the current Git branch into focused, reviewable local commits, and fold review fixes into the commits they correct.",
   "author": {
     "name": "Viktor Zvodin",
     "email": "vitka@vitka.org"
@@ -14,12 +14,14 @@
     "rebase",
     "commit-splitting",
     "code-review",
-    "history-rewrite"
+    "history-rewrite",
+    "fixup",
+    "autosquash"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Refine Branch History",
+        "displayName": "Branch History",
         "shortDescription": "Refine local Git history",
         "developerName": "Viktor Zvodin",
         "category": "Developer Tools"

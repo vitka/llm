@@ -7,11 +7,12 @@
   },
   "plugins": [
     {
-      "name": "refine-branch-history",
-      "source": "./plugins/refine-branch-history",
-      "description": "Rewrite the current Git branch into focused, reviewable local commits.",
+      "name": "branch-history",
+      "source": "./plugins/branch-history",
+      "description": "Rewrite the current Git branch into focused, reviewable local commits, and fold review fixes into the commits they correct.",
       "skills": [
-        "./skills/refine-branch-history"
+        "./skills/refine-branch-history",
+        "./skills/absorb-review-fixes"
       ]
     },
     {

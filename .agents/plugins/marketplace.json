@@ -5,10 +5,10 @@
   },
   "plugins": [
     {
-      "name": "refine-branch-history",
+      "name": "branch-history",
       "source": {
         "source": "local",
-        "path": "./plugins/refine-branch-history"
+        "path": "./plugins/branch-history"
       },
       "category": "Developer Tools"
     },
