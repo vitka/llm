@@ -1,0 +1,8 @@
+The LICENSE file in this directory covers the files written for this plugin.
+
+skills/rust-guidelines/upstream/style-guide/ and
+skills/rust-guidelines/upstream/api-guidelines/ contain unmodified copies of the
+Rust Style Guide (rust-lang/rust) and the Rust API Guidelines
+(rust-lang/api-guidelines). They are copyright of The Rust Project Contributors
+and licensed under MIT or Apache-2.0, at your option. The licence files are in
+each directory. skills/rust-guidelines/upstream/PIN.md records the commits.
