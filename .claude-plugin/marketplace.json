@@ -21,6 +21,14 @@
       "skills": [
         "./skills/ste-writing"
       ]
+    },
+    {
+      "name": "rust-guidelines",
+      "source": "./plugins/rust-guidelines",
+      "description": "Hold Rust code to the Rust Style Guide and the Rust API Guidelines.",
+      "skills": [
+        "./skills/rust-guidelines"
+      ]
     }
   ],
   "metadata": {

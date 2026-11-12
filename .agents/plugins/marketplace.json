@@ -19,6 +19,14 @@
         "path": "./plugins/ste-writing"
       },
       "category": "Productivity"
+    },
+    {
+      "name": "rust-guidelines",
+      "source": {
+        "source": "local",
+        "path": "./plugins/rust-guidelines"
+      },
+      "category": "Developer Tools"
     }
   ]
 }

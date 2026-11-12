@@ -1,0 +1,3 @@
+interface:
+  display_name: "Rust Guidelines"
+  short_description: "Apply the Rust Style Guide and API Guidelines"

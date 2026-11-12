@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "rust-guidelines",
+  "version": "0.1.0",
+  "repository": "https://github.com/vitka/llm",
+  "description": "Hold Rust code to the Rust Style Guide and the Rust API Guidelines.",
+  "author": {
+    "name": "Viktor Zvodin",
+    "email": "vitka@vitka.org"
+  },
+  "license": "MIT",
+  "keywords": [
+    "rust",
+    "code-style",
+    "api-design",
+    "code-review",
+    "rustfmt",
+    "clippy"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Rust Guidelines",
+        "shortDescription": "Apply Rust style and API rules",
+        "developerName": "Viktor Zvodin",
+        "category": "Developer Tools"
+      }
+    }
+  }
+}
