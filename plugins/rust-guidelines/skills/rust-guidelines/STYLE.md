@@ -52,9 +52,10 @@ From `advice.md`, with the finer rules of API guideline C-CASE
 
 - Put `[package]` at the top. In it, put `name` then `version` first, then the other keys, then `description` last.
 - Version-sort the keys in each other section.
-- Put a blank line before each section header. Do not put blank lines inside a section.
+- Put a blank line before each section header. Do not put blank lines inside a section. Where a long section groups keys under comment blocks (a `[features]` table), removing the blank lines between groups is a judgment call; report it rather than apply it silently.
 - Use bare standard keys. Quote non-standard keys only when their names require it.
 - Put an array on one line if it fits. If not, put one item per line, each with a trailing comma.
-- Put a dependency table on one line in braces if it fits. If not, give it its own `[dependencies.name]` section.
+- Put a dependency table on one line in braces if it fits. If not, give it its own `[dependencies.name]` section. "Fits" means within the configured line width (100 by default), so a 101-column inline table moves to its own section.
+- `cargo.md` sets no comment rule. Applying the Rust comment preference here, a comment goes on its own line above the key it describes; treat this as a preference, not a source rule.
 - `license` is a valid SPDX expression. `homepage` is one full URL with its scheme.
 - `description` does not start with the crate name. Wrap it at 80 columns. A multi-sentence description puts the summary sentence on its own first line.

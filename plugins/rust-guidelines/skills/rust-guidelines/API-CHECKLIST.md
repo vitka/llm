@@ -19,6 +19,9 @@ chapter's qualifications before recording a failure or making an API change.
 ## Interoperability
 
 - **C-COMMON-TRAITS**: eagerly implement applicable common traits: `Copy`, `Clone`, `Eq`, `PartialEq`, `Ord`, `PartialOrd`, `Hash`, `Debug`, `Display`, `Default`. Derive where appropriate; `Display` needs an implementation. Applicability depends on the type's semantics, not just whether an impl compiles.
+  - Write a label `Display` with `f.pad(text)`. `f.write_str` drops width and alignment, so `{:<8}` stops padding.
+  - A new trait impl can fail lints elsewhere: `Debug` enables `clippy::err_expect` on `.err().expect(..)`, and `Copy` enables `clippy::clone_on_copy` at every `.clone()` of the type, in every crate. Grep the callers before you add `Copy`.
+  - Deriving on a public type needs the trait on the types of its private fields too.
 - **C-CONV-TRAITS**: conversions use `From`, `TryFrom`, `AsRef`, `AsMut`. Do not implement `Into` or `TryInto`. [`from_over_into`]
 - **C-COLLECT**: a collection implements `FromIterator` and `Extend`.
 - **C-SERDE**: a data structure implements `Serialize` and `Deserialize`, often behind a `serde` feature.
@@ -41,6 +44,8 @@ chapter's qualifications before recording a failure or making an API change.
 - **C-EXAMPLE**: public items have useful rustdoc examples, applied within reason. Linking to an applicable example on a related item may suffice. `missing_docs` checks for documentation, not examples.
 - **C-QUESTION-MARK**: examples use `?`, not `try!` and not `unwrap`.
 - **C-FAILURE**: the doc has `# Errors`, `# Panics` and `# Safety` sections where they apply. [`missing_errors_doc`, `missing_panics_doc`, `missing_safety_doc`]
+  - `# Errors` names each error variant (an intra-doc link) and the condition that returns it, read from the body and its callees.
+  - `missing_panics_doc` also flags an `expect` on an invariant that always holds. Write the invariant in `# Panics` ("cannot panic: X always holds because Y"). Keep `#[allow]` for a case where the section would mislead, and report it.
 - **C-LINK**: prose links to the items it names, with intra-doc links.
 - **C-METADATA**: `Cargo.toml` should have `authors`, `description`, `license`, `repository`, `keywords`, `categories`. `documentation` is optional for docs hosted elsewhere than docs.rs; `homepage` is optional for a distinct website, not a duplicate repository or documentation URL. [`cargo_common_metadata`]
 - **C-RELNOTES**: release notes record each significant change.
@@ -79,6 +84,8 @@ chapter's qualifications before recording a failure or making an API change.
 ## Debuggability
 
 - **C-DEBUG**: each public type implements `Debug`. [`missing_debug_implementations` rustc lint]
+  - Derive it where every field is `Debug` and small. For a large table, a scratch buffer, a handle, a closure or a trait object, write a manual impl that prints the identifying fields and sizes and ends with `finish_non_exhaustive()`.
+  - In a `#![no_std]` crate, use `core::fmt`.
 - **C-DEBUG-NONEMPTY**: a `Debug` output is never empty.
 
 ## Future proofing
