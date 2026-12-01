@@ -1,6 +1,6 @@
 ---
 name: rust-guidelines
-description: Hold Rust code to the Rust Style Guide and the Rust API Guidelines. Use when you write or review Rust code, when you name a Rust item, when you add or change a public item (type, trait, function, method, macro, error, module, crate manifest), or before you report Rust work as done.
+description: Hold Rust code to the Rust Style Guide and the Rust API Guidelines. Use when you write or review Rust code, when you name a Rust item, when you add or change a public item (type, trait, function, method, macro, error, module, crate manifest), when you audit a crate or workspace, or before you report Rust work as done.
 compatibility: A Rust toolchain with `cargo fmt` and `cargo clippy`. Python 3.9+ for the bundled `style-scan.py`; without it, check STYLE.md by reading.
 ---
 
@@ -56,7 +56,10 @@ A review of a diff covers changed code and its affected contracts. Expand to a
 crate-wide audit only when requested. A naming question or isolated snippet does
 not require workspace commands when no runnable project is available.
 
-The task is a review or an implementation. The mode decides what each step does:
+The task is a review, an implementation or an audit. An audit is a review of
+whole crates rather than a diff: follow [AUDIT.md](AUDIT.md) for its lint
+inventory, its triage of API changes and its work split. The mode decides what
+each step does:
 
 | | Review | Implementation |
 | --- | --- | --- |
@@ -92,7 +95,8 @@ construct (a long string, a macro body), apply the Style Guide rules by hand.
 Use the project's Clippy command and applicable package, target and feature
 selection. With no project command, `cargo clippy -p <package> --all-targets` is a
 starting point if those targets are supported locally. Clippy lints that map to
-API guidelines are in [API-CHECKLIST.md](API-CHECKLIST.md).
+API guidelines are in [API-CHECKLIST.md](API-CHECKLIST.md); [AUDIT.md](AUDIT.md)
+has the command that turns them on.
 
 ## 3. Style rules that rustfmt does not apply
 

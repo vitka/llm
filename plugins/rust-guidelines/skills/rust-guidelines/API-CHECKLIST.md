@@ -92,6 +92,7 @@ chapter's qualifications before recording a failure or making an API change.
 
 - **C-SEALED**: a trait that downstream crates must not implement is sealed.
 - **C-STRUCT-PRIVATE**: prefer private fields to preserve representation freedom and invariants. Public fields can be appropriate for passive data structures; they are an API commitment.
+  - A candidate is a type whose fields must agree: lengths that match, a value cached from other fields, a validated range. Replace its literals with a constructor that checks the invariant, and give it accessors. [AUDIT.md](AUDIT.md) lists the types to keep and how to triage callers in other crates.
 - **C-NEWTYPE-HIDE**: hide implementation details with a newtype, or consider `impl Trait` where its trade-offs fit the API. Do not expose adapter chains unnecessarily.
 - **C-STRUCT-BOUNDS**: avoid redundant derived trait bounds on the type; put bounds on impls that need them. Bounds may be required for associated types, `?Sized`, or a bounded `Drop` impl; semantically useful bounds need judgment.
 
