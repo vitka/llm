@@ -35,6 +35,8 @@ From `advice.md`, with the finer rules of API guideline C-CASE
 - Prefer a comment on its own line. A comment after code has one space before it. Inline block comments use surrounding whitespace as if they were identifiers; single-line block comments have a space inside each delimiter.
 - Comments should usually be full sentences: a capital letter at the start and a period at the end. An inline block comment may be a note with no punctuation.
 - A line that is only a comment should be at most 80 characters wide without its indent, and at most the configured line width with its indent. These comment rules are recommendations in the source.
+  - Measure the repository's own width before you flag one (`style-scan.py --summary` prints the percentiles in characters, not bytes). A consistent convention between 80 and the configured maximum is the project's choice. A line past the configured maximum fails either way.
+  - A bare trailing `//` that stops `rustfmt` from reflowing a matrix literal is an idiom, not a comment.
 
 ## Doc comments
 

@@ -1,6 +1,7 @@
 ---
 name: rust-guidelines
 description: Hold Rust code to the Rust Style Guide and the Rust API Guidelines. Use when you write or review Rust code, when you name a Rust item, when you add or change a public item (type, trait, function, method, macro, error, module, crate manifest), or before you report Rust work as done.
+compatibility: A Rust toolchain with `cargo fmt` and `cargo clippy`. Python 3.9+ for the bundled `style-scan.py`; without it, check STYLE.md by reading.
 ---
 
 # rust-guidelines
@@ -43,6 +44,11 @@ version may not have is not a CI failure; list its warnings in a separate group.
 Select packages, targets and feature combinations that cover the change; do not
 assume every target or feature can be built together locally. When a project rule and a guideline disagree, follow the
 project rule and say so in the report.
+
+A recommendation in the guide (comment width, Cargo.toml blank lines) yields to a
+consistent repository convention. Measure the convention before you flag it:
+`style-scan.py --summary` prints the comment-width percentiles. Flag clear
+outliers and lines past the configured maximum, not the convention itself.
 
 ## Scope and mode
 
@@ -90,8 +96,30 @@ API guidelines are in [API-CHECKLIST.md](API-CHECKLIST.md).
 
 ## 3. Style rules that rustfmt does not apply
 
-Check applicable rules in [STYLE.md](STYLE.md) for each item in scope:
-names, comments, doc comments, attributes, `Cargo.toml` order.
+Run the bundled scanner from the project root. Resolve `style-scan.py` relative
+to this `SKILL.md`; pass git pathspecs to narrow the scope:
+
+```sh
+python3 "/absolute/path/to/rust-guidelines/style-scan.py" [pathspec ...]
+```
+
+It reports end-of-line comments, comment width, doc comments below attributes,
+block comments, `#[path]` and deferred `let`, and lists generated files
+separately. Then check the rules it cannot judge in [STYLE.md](STYLE.md) for each
+item in scope: names, comment sentences, attribute placement, `Cargo.toml` order.
+
+The comment rules are preferences, so measure a pattern before you report its
+lines. End-of-line comments after attributes (`#[cfg_attr(miri, ignore)] //
+reason`) are a common deliberate convention:
+
+```sh
+SCAN="/absolute/path/to/rust-guidelines/style-scan.py"
+python3 "$SCAN" | grep -c ': eol-comment: #!\?\['                    # after attributes
+python3 "$SCAN" | grep ': eol-comment:' | cut -d: -f1 | sort -u | wc -l  # files
+```
+
+When a pattern recurs across many files, report it once as the repository
+convention, with its count, and list only the lines that break that convention.
 
 ## 4. API rules
 

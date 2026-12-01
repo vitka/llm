@@ -14,7 +14,7 @@ Requirements:
 
 - **branch-history:** Git, a shell, a writable local repository with worktree support, and network access to fetch the target branch.
 - **ste-writing:** Python 3.9+ and a shell for the bundled linter. A manual review checklist is available without command execution.
-- **rust-guidelines:** a Rust toolchain with `cargo fmt` and `cargo clippy`. The bundled books are Rust Project text under MIT or Apache-2.0; see the plugin's `NOTICE`. Maintenance with `sync-upstream.sh` needs Bash, `curl`, Python 3, and network access to GitHub.
+- **rust-guidelines:** a Rust toolchain with `cargo fmt` and `cargo clippy`, and Python 3.9+ for the bundled style scanner. The bundled books are Rust Project text under MIT or Apache-2.0; see the plugin's `NOTICE`. Maintenance with `sync-upstream.sh` needs Bash, `curl`, Python 3, and network access to GitHub.
 
 ## Installation
 
