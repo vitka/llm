@@ -21,7 +21,10 @@ Rules:
                     trailing `//` (the idiom that stops rustfmt reflowing a
                     matrix literal) is exempt
     comment-width   a comment line wider than --width characters (default: the
-                    rustfmt `max_width` of the root, else 100)
+                    rustfmt `max_width` of the root, else 100); a line whose
+                    word at the limit does not fit on a new comment line either
+                    (a long URL), and a rustdoc link definition (`[x]: url`),
+                    are only counted in the summary as comment-width-unbreakable
     doc-after-attr  a `///` doc comment directly below an outer attribute
     block-comment   a `/* */` comment (prefer `//`)
     block-doc       a `/** */` or `/*! */` doc comment (prefer `///` / `//!`)
@@ -56,6 +59,21 @@ DEFERRED_LET: re.Pattern[str] = re.compile(
 )
 CHAR_LIT: re.Pattern[str] = re.compile(r"'(\\u\{[0-9a-fA-F]+\}|\\.|[^\\'\n])'")
 RAW_START: re.Pattern[str] = re.compile(r'(?:b|c)?r(#*)"')
+COMMENT_PREFIX: re.Pattern[str] = re.compile(r"\s*//[/!]?\s?")
+LINK_DEF: re.Pattern[str] = re.compile(r"^\s*//[/!]?\s*\[[^\]]+\]:\s*\S+\s*$")
+UNBREAKABLE = "comment-width-unbreakable"
+
+
+def unbreakable(line: str, width: int) -> bool:
+    """True for a link definition, or when the word that crosses `width` would
+    not fit on a new comment line."""
+    if LINK_DEF.match(line):
+        return True
+    start = line.rfind(" ", 0, width + 1) + 1
+    end = line.find(" ", width)
+    word = line[start : len(line) if end == -1 else end]
+    prefix = COMMENT_PREFIX.match(line)
+    return (prefix.end() if prefix else 0) + len(word) > width
 
 
 def rustfmt_width(root: Path) -> int:
@@ -166,7 +184,8 @@ def analyze(
         if is_comment:
             widths.append(len(line))
             if len(line) > width:
-                findings.append((no, "comment-width", f"{len(line)} > {width}"))
+                rule = UNBREAKABLE if unbreakable(line, width) else "comment-width"
+                findings.append((no, rule, f"{len(line)} > {width}"))
         if block_open is not None and not starts_in_block:
             opener = line[block_open : block_open + 4]
             is_doc = opener.startswith("/*!") or (
@@ -276,6 +295,7 @@ def main() -> int:
         return 2
 
     counts: Counter[str] = Counter()
+    exempt: Counter[str] = Counter()
     generated: Counter[str] = Counter()
     widths: list[int] = []
     for f in files:
@@ -291,6 +311,9 @@ def main() -> int:
             continue
         widths.extend(file_widths)
         for no, rule, text in found:
+            if rule == UNBREAKABLE:
+                exempt[rule] += 1
+                continue
             counts[rule] += 1
             if not args.summary:
                 rel = f.relative_to(root) if f.is_relative_to(root) else f
@@ -299,6 +322,8 @@ def main() -> int:
     print(f"\n== summary ({len(files)} files, comment width limit {width})")
     for rule, n in sorted(counts.items()):
         print(f"{rule}: {n}")
+    for rule, n in exempt.items():
+        print(f"{rule} (not a finding): {n}")
     print(
         "comment-line width p50/p90/p99: "
         f"{percentile(widths, 0.5)}/{percentile(widths, 0.9)}/{percentile(widths, 0.99)}"

@@ -182,7 +182,7 @@ class StyleScanTests(unittest.TestCase):
             "mod example;\n/* Comment. */\n/** Documentation. */\n"
             "fn example() {\n    let x;\n    x = 1; // Comment.\n}\n"
             + "//"
-            + "x" * 110
+            + " word" * 22
             + "\n",
         )
         self.assertEqual(
@@ -204,6 +204,25 @@ class StyleScanTests(unittest.TestCase):
         )
         self.assertEqual(
             [rule for _, rule, _ in style_scan.scan(path, 100)], ["eol-comment"]
+        )
+
+    def test_unbreakable_comment_width_is_exempt(self) -> None:
+        url = "https://example.com/" + "a" * 90
+        path = self.write(
+            "example.rs",
+            f"    /// [`Link`]: {url}\n"
+            f"    // See {url}\n"
+            f"    /// [`Link`]: https://example.com/{'c' * 70}\n"
+            f"    // A wrappable line that ends with {'b' * 60} and more\n",
+        )
+        self.assertEqual(
+            [rule for _, rule, _ in style_scan.scan(path, 100)],
+            [
+                "comment-width-unbreakable",
+                "comment-width-unbreakable",
+                "comment-width-unbreakable",
+                "comment-width",
+            ],
         )
 
     def test_bare_trailing_comment_stays_exempt(self) -> None:
