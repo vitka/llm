@@ -23,16 +23,25 @@ note the correction in the report.
 
 Before the steps, read:
 
-- applicable `AGENTS.md` and `CLAUDE.md` instructions;
+- applicable `AGENTS.md` and `CLAUDE.md` instructions. Search them for rules on
+  comments, doc comments and error or panic messages: a project rule is often
+  stricter than the guide (for example, no end-of-line comments at all) and
+  then decides the finding;
 - formatter and Clippy configuration (`rustfmt.toml` or `.rustfmt.toml`,
   `clippy.toml` or `.clippy.toml`) and Cargo `[lints]` tables;
 - `rust-toolchain.toml` or `rust-toolchain`, and the manifests (including
   `rust-version`);
-- CI or documented verification commands.
+- CI or documented verification commands, including freshness checks for
+  generated files.
 
-Use the project's toolchain. Select packages, targets and feature combinations
-that cover the change; do not assume every target or feature can be built
-together locally. When a project rule and a guideline disagree, follow the
+Use the project's toolchain. CI often pins it outside `rust-toolchain.toml`:
+search the workflow files for `toolchain:` and version variables (for example
+`rust_clippy: '1.95'`). If the local `cargo clippy --version` or `rustfmt
+--version` differs from the pin, run the local one and report a verification
+gap: "toolchain mismatch: clippy <local> vs pinned <pin>". A lint that the pinned
+version may not have is not a CI failure; list its warnings in a separate group.
+Select packages, targets and feature combinations that cover the change; do not
+assume every target or feature can be built together locally. When a project rule and a guideline disagree, follow the
 project rule and say so in the report.
 
 ## Scope and mode
@@ -51,6 +60,13 @@ The task is a review or an implementation. The mode decides what each step does:
 | 3-4. Rule findings | Report each with its location and rule ID. | Resolve each, or report it as an exception with a rule ID and a reason. |
 | Pre-existing failures | Report separately. | Report separately; do not fix unrelated code. |
 | Done when | Findings and verification gaps are reported. The reviewed code does not have to pass every rule. | Applicable checks pass and findings in scope are resolved or reported. |
+
+## 0. Baseline
+
+Before any edit, run the checks you will report (format, lint, docs, tests,
+generator freshness) on the unmodified tree and record each result. A failure
+in the baseline is pre-existing by measurement. Without a baseline, label any
+attribution of a failure to the original tree as unmeasured.
 
 ## 1. Format
 
@@ -103,6 +119,24 @@ once per item. A rule that does not apply is skipped, not failed.
 
 The qualifications in each chapter still apply.
 
+## Generated files
+
+A file whose header says it is generated (`@generated`, "do not edit", "generated
+by <script>") is fixed through its generator, never by hand alone:
+
+1. Change the generator.
+2. Regenerate, then run the project's formatter on the output if the project
+   documents that step.
+3. Diff the regenerated file against the committed one. Every hunk must be the
+   change you made. Another hunk means the generator had drifted from the
+   committed output: make the generator emit the committed text, then
+   regenerate again.
+4. Run the generator's freshness check (`--check` or the CI equivalent).
+
+If the generator cannot run here (it needs a network, a licensed program or a
+long computation), apply the identical text change to the generated file by
+hand and report that the file was edited without a regeneration.
+
 ## Report
 
 - For each check, distinguish **passed**, **failed** and **not run**, with the
@@ -110,5 +144,7 @@ The qualifications in each chapter still apply.
 - If tools, dependencies or the environment prevent a check, give the reason; do
   not claim it passed. A verification gap does not count as successful
   verification.
-- Separate pre-existing failures from failures caused by the change.
+- Separate pre-existing failures (present in the baseline) from failures caused
+  by the change.
 - Name each project rule that overrode a guideline.
+- Name each generated file edited without a regeneration.
